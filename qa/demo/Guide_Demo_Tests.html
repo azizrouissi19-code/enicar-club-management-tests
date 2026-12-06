@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de la démo</title>
+<style>
+:root{--navy:#13233f;--teal:#0e7c86;--teal-l:#e6f3f4;--ice:#eef3f6;--amber:#e39b2d;--red:#c8443f;--green:#2e9e5b;--ink:#1b1b1b;--muted:#5b6b85;--line:#d6dee8;--bg:#ffffff;--code:#0b1628;--code-t:#8fd3d9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1726;--ink:#e8edf4;--muted:#9fb0c8;--ice:#18233a;--teal-l:#12333a;--line:#2a3854;--navy:#cfe3ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Calibri,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 18px}
+h2{font-size:21px;margin:34px 0 10px;color:var(--navy);display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--teal);color:#fff;border-radius:999px;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+h3{font-size:17px;margin:20px 0 6px}
+.who{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle;background:var(--teal-l);color:var(--teal)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.bar div{flex:1 1 180px;background:var(--ice);border-radius:10px;padding:10px 12px}
+.bar b{display:block;font-size:20px;color:var(--teal)}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.step input{margin-top:5px;width:20px;height:20px;accent-color:var(--teal);flex:none}
+.step.done{opacity:.55}
+.step .body{flex:1;min-width:0}
+.expect{margin-top:6px;font-size:14.5px;color:var(--ink);background:var(--teal-l);border-radius:8px;padding:6px 10px}
+.expect::before{content:"Résultat attendu : ";font-weight:700;color:var(--teal)}
+.say{margin-top:6px;font-style:italic;color:var(--muted);font-size:14.5px}
+.say::before{content:"À dire : ";font-style:normal;font-weight:700}
+.cmd{position:relative;margin:8px 0 2px;background:var(--code);color:var(--code-t);border-radius:8px;padding:10px 74px 10px 12px;font:14px/1.45 Consolas,"Courier New",monospace;white-space:pre-wrap;word-break:break-word}
+.cmd button{position:absolute;top:7px;right:7px;border:0;border-radius:6px;padding:4px 9px;font:600 12px "Segoe UI",sans-serif;background:var(--teal);color:#fff;cursor:pointer}
+.warn{border-radius:10px;padding:10px 14px;margin:12px 0;background:#fdf3e3;color:#6b4a0f}
+.warn b{color:#8a5a00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .warn{background:#3a2c12;color:#f4dcae}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.progress{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.progress .track{height:8px;background:var(--ice);border-radius:99px;overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.progress span{font-size:13px;color:var(--muted)}
+.reset{float:right;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer}
+code{font-family:Consolas,monospace;background:var(--ice);padding:0 4px;border-radius:4px;font-size:.92em}
+@media print{.cmd button,.reset,.progress{display:none}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Guide de la démo : tests boîte noire et boîte blanche</h1>
+<p class="sub">Répétition complète sur ce PC, puis le jour J devant le professeur. Coche chaque étape au fur et à mesure (tes coches restent enregistrées dans ce navigateur).</p>
+
+<div class="progress"><button class="reset" id="reset">Tout décocher</button><span id="ptext">0 étape faite</span><div class="track"><div class="fill" id="pfill"></div></div></div>
+
+<div class="bar">
+<div><b>≈ 8 min</b>de démo après la présentation</div>
+<div><b>15 min</b>de préparation avant de passer</div>
+<div><b>3</b>présentateurs : Missaoui, Bouchahda, Aziz</div>
+</div>
+
+<h2><span class="n">0</span>Ce qui est déjà installé sur ce PC</h2>
+<table>
+<tr><th>Élément</th><th>Rôle dans la démo</th></tr>
+<tr><td>Docker Desktop + conteneur <code>enicar-mysql</code></td><td>Base de données MySQL de la plateforme</td></tr>
+<tr><td>Java 17 + <code>backend-0.0.1-SNAPSHOT.jar</code> (v1.2.1)</td><td>API REST de la plateforme (port 9090)</td></tr>
+<tr><td>Node.js 24 + Playwright 1.65 (Edge, Firefox)</td><td>Outil de test ; il lance aussi le frontend (port 5173)</td></tr>
+<tr><td>VS Code</td><td>Montrer le code (boîte blanche)</td></tr>
+</table>
+<p>Tout se passe dans le dossier <code>C:\Users\HP\atelier-test\enicar-platform</code>. Ouvre <b>Windows PowerShell</b> (pas l'invite de commandes cmd).</p>
+
+<h2><span class="n">1</span>Préparer l'environnement <span class="who">15 min avant</span></h2>
+<div class="step"><input type="checkbox" data-k="p1"><div class="body"><b>Aller dans le dossier du projet</b>
+<div class="cmd">cd C:\Users\HP\atelier-test\enicar-platform</div></div></div>
+
+<div class="step"><input type="checkbox" data-k="p2"><div class="body"><b>Lancer le script de préparation</b> : il démarre Docker, MySQL et le backend, puis vérifie 2 tests.
+<div class="cmd">.\qa\demo\preparer-demo.ps1</div>
+<div class="expect">4 étapes vertes (Docker prêt, MySQL prêt, Backend prêt), puis « 2 passed » et « Pret pour la demo ». Après un redémarrage du PC, compte 2 à 3 minutes.</div></div></div>
+
+<div class="step"><input type="checkbox" data-k="p3"><div class="body"><b>Ouvrir les fichiers de code dans VS Code</b>
+<div class="cmd">code backend\src\main\java\com\example\backend\controller\EventController.java frontend\tests\plan\structurels\TST.spec.js frontend\tests\plan\fonctionnels\TF.spec.js</div>
+<div class="expect">VS Code s'ouvre avec 3 onglets. Dans EventController.java, place-toi sur la méthode <code>createEvent</code> (Ctrl+F « createEvent »). Agrandis le texte avec Ctrl + « + » pour le projecteur.</div></div></div>
+
+<div class="step"><input type="checkbox" data-k="p4"><div class="body"><b>Ouvrir l'interface graphique de Playwright (UI Mode)</b> dans un 2e onglet PowerShell :
+<div class="cmd">cd C:\Users\HP\atelier-test\enicar-platform\frontend
+npx playwright test -c playwright.plan.config.js --ui</div>
+<div class="expect">Une fenêtre « Playwright » s'ouvre après 10 à 20 secondes, avec à gauche les dossiers changements, fonctionnels, maintenance, non-fonctionnels, structurels. Laisse-la ouverte.</div></div></div>
+
+<div class="step"><input type="checkbox" data-k="p5"><div class="body"><b>Dans UI Mode, ne garder que le navigateur Edge</b> : en haut à gauche, clique sur « Projects: » et coche seulement <b>edge</b>.
+<div class="expect">Chaque test n'apparaît qu'une fois dans la liste.</div></div></div>
+
+<div class="step"><input type="checkbox" data-k="p6"><div class="body"><b>Ouvrir les pages GitHub utiles</b> dans le navigateur (onglets prêts) :
+<div class="cmd">start https://github.com/azizrouissi19-code/enicar-club-management-tests/issues/100
+start https://github.com/azizrouissi19-code/enicar-club-management-tests/milestone/4?closed=1</div>
+<div class="expect">L'anomalie ANO-21 et le jalon CR2 à 100 %.</div></div></div>
+
+<h2><span class="n">2</span>Partie A : boîte noire <span class="who">Missaoui puis Bouchahda · 4 min</span></h2>
+<h3>A1. TF-03 : valeurs limites 40 / 41 participants <span class="who">Missaoui</span></h3>
+<div class="step"><input type="checkbox" data-k="a1"><div class="body"><b>Présenter le principe</b>
+<div class="say">« On teste comme un utilisateur, sans regarder le code. On part de l'exigence EF-06 : le nombre de participants doit être entre 0 et la capacité de la salle. On applique les valeurs limites : 40 et 41 pour une salle de 40 places. »</div></div></div>
+<div class="step"><input type="checkbox" data-k="a2"><div class="body"><b>Lancer TF-03 dans UI Mode</b> : tape <code>TF-03</code> dans le champ « Filter », puis clique sur ▶ à côté du test.
+<div class="expect">Le test devient vert en quelques secondes.</div></div></div>
+<div class="step"><input type="checkbox" data-k="a3"><div class="body"><b>Montrer les écrans du test</b> : dans la liste des actions, clique sur l'étape « Valeur limite invalide : 41 participants », puis sur l'onglet <b>After</b>.
+<div class="expect">L'écran Événements avec le message rouge « Participants entre 0 et 40 (capacité de la salle) ». Puis étape « 40 participants » : l'événement créé avec le statut PENDING.</div>
+<div class="say">« 41 est refusé, 40 est accepté : la limite est respectée. »</div></div></div>
+<div class="step"><input type="checkbox" data-k="a4"><div class="body"><b>Variante plus visuelle (facultative)</b> : un vrai navigateur s'ouvre et déroule le test devant le prof. Dans le 1er onglet PowerShell :
+<div class="cmd">cd C:\Users\HP\atelier-test\enicar-platform\frontend
+npx playwright test -c playwright.plan.config.js --grep "TF-03" --project=edge --headed</div>
+<div class="expect">Edge s'ouvre, se connecte en président, crée les deux événements, puis « 1 passed ».</div></div></div>
+
+<h3>A2. TNF-03 : affichage sur smartphone <span class="who">Bouchahda</span></h3>
+<div class="step"><input type="checkbox" data-k="a5"><div class="body"><b>Lancer TNF-03 dans UI Mode</b> : filtre <code>TNF-03</code>, puis ▶. Clique sur une étape (par exemple « Réservations ») et sur l'onglet <b>After</b>.
+<div class="expect">L'application affichée en largeur de smartphone (360 px), sans barre de défilement horizontale.</div>
+<div class="say">« C'est un test non fonctionnel : on ne vérifie pas ce que fait l'application, mais comment elle s'affiche. Le test TNF-04 rejoue aussi les scénarios dans Firefox et compare les résultats. »</div></div></div>
+
+<h2><span class="n">3</span>Partie B : boîte blanche <span class="who">Aziz · 4 min</span></h2>
+<div class="step"><input type="checkbox" data-k="b1"><div class="body"><b>Montrer le code de <code>createEvent</code></b> dans VS Code (EventController.java).
+<div class="say">« Nous, on lit le code. Chaque condition devient un cas de test : titre vide, club inexistant, salle inexistante, participants hors limites, date invalide ou passée. »</div></div></div>
+<div class="step"><input type="checkbox" data-k="b2"><div class="body"><b>Montrer le test TST-02</b> dans VS Code (TST.spec.js, chercher « TST-02 »).
+<div class="expect">La liste des cas, chacun nommé d'après la condition du code qu'il couvre (C1 à C6), et le dernier cas « EF-06 : président du club 1 → événement du club d'un autre président », attendu 403.</div></div></div>
+<div class="step"><input type="checkbox" data-k="b3"><div class="body"><b>Lancer TST-02 dans UI Mode</b> : filtre <code>TST-02</code>, ▶, puis onglet <b>Attachments</b> en bas et ouvre « TST-02-cas ».
+<div class="expect">Le tableau des 14 cas avec, pour chacun, le code attendu et le code obtenu (200, 400 ou 403), tous identiques.</div></div></div>
+<div class="step"><input type="checkbox" data-k="b4"><div class="body"><b>Raconter l'anomalie ANO-21 et montrer la correction</b> dans le 1er onglet PowerShell :
+<div class="cmd">cd C:\Users\HP\atelier-test\enicar-platform
+git show v1.1.0 -- backend/src/main/java/com/example/backend/controller/EventController.java</div>
+<div class="expect">Le code ajouté en vert : la méthode <code>verifierClub</code> qui renvoie 403. Appuie sur <b>q</b> pour quitter l'affichage.</div>
+<div class="say">« En lisant le code, j'ai vu qu'aucune condition ne vérifiait que le président gère son propre club. Le test a confirmé : 200 au lieu de 403. L'interface cachait le bouton, donc l'équipe boîte noire ne pouvait pas le voir. On l'a corrigé en v1.1.0, puis confirmé avec TC-02. »</div>
+Montre ensuite l'onglet GitHub de l'issue #100.</div></div>
+<div class="step"><input type="checkbox" data-k="b5"><div class="body"><b>Bonus : la couverture du code (TST-05)</b> : filtre <code>TST-05</code>, ▶ (environ 30 s), puis onglet <b>Attachments</b>, fichier « couverture ».
+<div class="expect">« global » autour de 81 % et la liste des fichiers, les moins couverts en premier.</div></div></div>
+
+<h2><span class="n">4</span>Conclusion <span class="who">Aziz · 30 s</span></h2>
+<div class="step"><input type="checkbox" data-k="c1"><div class="body"><b>Conclure</b>
+<div class="say">« Même fonction, deux regards : TF-03 en boîte noire a réussi, mais c'est la boîte blanche qui a trouvé ANO-21. Les deux approches se complètent. »</div></div></div>
+
+<h2><span class="n">5</span>Plan B si quelque chose ne démarre pas</h2>
+<div class="step"><input type="checkbox" data-k="r1"><div class="body"><b>Ouvrir le rapport de l'exécution finale</b> (fonctionne sans Docker ni backend) :
+<div class="cmd">cd C:\Users\HP\atelier-test\enicar-platform\frontend
+npx playwright show-report ../qa/results/plan-report</div>
+<div class="expect">Le rapport HTML dans le navigateur : 24 réussis, 0 en échec. Clique sur un test pour voir ses étapes et ses captures.</div></div></div>
+<p>Tu peux aussi revenir aux diapositives « Preuve 1 » à « Preuve 3 » de la présentation.</p>
+
+<h2><span class="n">6</span>Après la démo : tout arrêter</h2>
+<div class="step"><input type="checkbox" data-k="s1"><div class="body"><b>Fermer UI Mode</b> (fenêtre Playwright), puis la fenêtre « Backend ENICarthage » si le script l'a ouverte, et arrêter la base :
+<div class="cmd">docker stop enicar-mysql</div></div></div>
+
+<h2><span class="n">7</span>Dépannage</h2>
+<table>
+<tr><th>Problème</th><th>Solution</th></tr>
+<tr><td>« preparer-demo.ps1 ne peut pas être chargé » (scripts désactivés)</td><td><code>powershell -ExecutionPolicy Bypass -File .\qa\demo\preparer-demo.ps1</code></td></tr>
+<tr><td>« Backend non démarré »</td><td>Ouvre la fenêtre « Backend ENICarthage » pour lire l'erreur. Si le port 9090 est déjà pris, un ancien backend tourne déjà : le test marchera quand même.</td></tr>
+<tr><td>Docker ne démarre pas</td><td>Lance Docker Desktop à la main depuis le menu Démarrer, attends la baleine verte, puis relance le script.</td></tr>
+<tr><td>UI Mode reste sur « Loading… »</td><td>Attends 20 s (il démarre le frontend). Sinon ferme-le et relance la commande.</td></tr>
+<tr><td>Un test échoue pendant la démo</td><td>Pas de panique : relance-le avec ▶. S'il échoue encore, ouvre le rapport (Plan B) et explique le cycle « échec → anomalie → correction ».</td></tr>
+<tr><td>Le texte est trop petit au projecteur</td><td>VS Code : Ctrl + « + ». UI Mode et navigateur : Ctrl + molette.</td></tr>
+</table>
+
+<h2><span class="n">8</span>Répétition : chronométrez-vous</h2>
+<table>
+<tr><th>Partie</th><th>Qui</th><th>Durée cible</th></tr>
+<tr><td>A1. TF-03 (valeurs limites)</td><td>Missaoui</td><td>2 min</td></tr>
+<tr><td>A2. TNF-03 (smartphone)</td><td>Bouchahda</td><td>1 min 30</td></tr>
+<tr><td>B. TST-02, ANO-21 et correction</td><td>Aziz</td><td>3 min 30</td></tr>
+<tr><td>Conclusion</td><td>Aziz</td><td>30 s</td></tr>
+</table>
+<div class="warn"><b>Conseil :</b> faites au moins une répétition complète la veille, dans les mêmes conditions (PC redémarré, script de préparation, projecteur ou écran étendu).</div>
+</main>
+<script>
+(function(){
+  var K = "guide-demo-coches-v1", etat = {};
+  try { etat = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) { etat = {}; }
+  var cases = document.querySelectorAll(".step input[type=checkbox]");
+  function maj(){
+    var n = 0;
+    cases.forEach(function(c){ c.closest(".step").classList.toggle("done", c.checked); if (c.checked) n++; });
+    document.getElementById("pfill").style.width = (100 * n / cases.length) + "%";
+    document.getElementById("ptext").textContent = n + " / " + cases.length + " étape" + (n > 1 ? "s" : "") + " faite" + (n > 1 ? "s" : "");
+  }
+  cases.forEach(function(c){
+    c.checked = !!etat[c.dataset.k];
+    c.addEventListener("change", function(){ etat[c.dataset.k] = c.checked; try { localStorage.setItem(K, JSON.stringify(etat)); } catch (e) {} maj(); });
+  });
+  document.getElementById("reset").addEventListener("click", function(){ etat = {}; try { localStorage.removeItem(K); } catch (e) {} cases.forEach(function(c){ c.checked = false; }); maj(); });
+  document.querySelectorAll(".cmd").forEach(function(b){
+    var t = b.textContent, btn = document.createElement("button");
+    btn.textContent = "Copier"; btn.type = "button";
+    btn.addEventListener("click", function(){
+      var ok = function(){ btn.textContent = "Copié"; setTimeout(function(){ btn.textContent = "Copier"; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){});
+    });
+    b.appendChild(btn);
+  });
+  maj();
+})();
+</script>
+</body>
+</html>
