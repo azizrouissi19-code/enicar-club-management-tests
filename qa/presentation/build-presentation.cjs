@@ -261,6 +261,51 @@ const HEX = THEME.colors;
   }
   s.addNotes("Bouchahda : l'objectif 5 demandait des techniques statiques et dynamiques, des tests manuels et automatisés. La revue de code a d'ailleurs orienté un test : la condition manquante vue dans le code est devenue le cas qui a révélé ANO-21.");
 
+  // ============ Preuves d'exécution ============
+  const legende = (sl, texte, x, y, w, nom) => T(sl, texte, { x, y, w, h: 0.25, fontSize: 11, italic: true, color: C.accent5, objectName: nom });
+  // A — la commande et le rapport
+  s = contenu("Exécution et résultats", "Preuve 1 · La commande et le rapport");
+  s.addImage({ path: IMG("terminal.png"), x: 0.5, y: 1.15, w: 5.1, h: 2.86, objectName: "preuve-terminal", altText: "Terminal : 10 tests fonctionnels réussis dans Edge et Firefox" });
+  legende(s, "Terminal du poste : TF-01 à TF-05 dans Edge et Firefox → 10 réussis", 0.5, 4.08, 5.1, "legende-terminal");
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 4.45, w: 5.1, h: 0.55, rectRadius: 0.06, fill: { color: C.text1 }, line: { type: "none" }, objectName: "preuve-commande-fond" });
+  T(s, "npx playwright test -c playwright.plan.config.js", { x: 0.65, y: 4.45, w: 4.85, h: 0.55, fontSize: 13, color: C.accent6, fontFace: "Courier New", valign: "middle", objectName: "preuve-commande" });
+  s.addImage({ path: IMG("rapport.png"), x: 5.9, y: 1.15, w: 3.6, h: 3.46, objectName: "preuve-rapport", altText: "Rapport HTML de Playwright : 24 réussis, 0 en échec" });
+  legende(s, "Rapport HTML final (v1.2.1) : 24 réussis, 0 en échec", 5.9, 4.7, 3.6, "legende-rapport");
+  s.addNotes("Bouchahda : voici la preuve que le plan a été exécuté. À gauche, la commande lancée dans le terminal de notre poste et son résultat : les 5 tests fonctionnels passent dans Edge et dans Firefox. À droite, le rapport HTML généré par Playwright pour l'exécution finale : 24 tests réussis, aucun échec. On peut le relancer en direct si le professeur le souhaite.");
+
+  // B — les écrans capturés pendant les tests
+  s = contenu("Exécution et résultats", "Preuve 2 · Les écrans pendant les tests");
+  const ECRANS = [
+    ["tf03.png", "TF-03 (Firefox) : 41 participants refusés"],
+    ["tf04.png", "TF-04 (Edge) : réservation approuvée"],
+    ["tnf04ff.png", "TNF-04 (Firefox) : identique à Edge"],
+    ["tm04.png", "TM-04 (Edge) : réservation annulée"],
+  ];
+  for (let i = 0; i < 4; i++) {
+    const x = 0.5 + (i % 2) * 2.9, y = 1.15 + Math.floor(i / 2) * 1.97;
+    s.addImage({ path: IMG(ECRANS[i][0]), x, y, w: 2.7, h: 1.69, objectName: `preuve-ecran${i}`, altText: ECRANS[i][1] });
+    legende(s, ECRANS[i][1], x, y + 1.72, 2.7, `legende-ecran${i}`);
+  }
+  s.addImage({ path: IMG("mobile.png"), x: 6.4, y: 1.15, w: 1.575, h: 3.5, objectName: "preuve-mobile", altText: "TNF-03 : affichage sur smartphone" });
+  T(s, "TNF-03 : affichage sur smartphone (360 × 800)", { x: 8.15, y: 1.15, w: 1.35, h: 1.0, fontSize: 12, bold: true, color: C.text1, objectName: "preuve-mobile-titre" });
+  T(s, "Chaque capture est prise automatiquement par Playwright pendant l'exécution du test.", { x: 8.15, y: 2.25, w: 1.35, h: 1.6, fontSize: 11, color: C.accent5, objectName: "preuve-mobile-texte" });
+  s.addNotes("Missaoui : ces écrans ont été capturés automatiquement par Playwright pendant l'exécution, dans les deux navigateurs. On voit par exemple le refus d'un événement de 41 participants pour une salle de 40 places, la réservation approuvée par l'administration, et l'affichage sur smartphone. Toutes les captures sont dans le dépôt, dossier qa/results/plan/captures.");
+
+  // C — les résultats enregistrés dans GitHub
+  s = contenu("Exécution et résultats", "Preuve 3 · Les résultats dans GitHub");
+  s.addImage({ path: IMG("issue-c.png"), x: 0.5, y: 1.3, w: 5.0, h: 1.68, objectName: "preuve-issue", altText: "Résultat d'exécution enregistré dans l'issue du test TST-02" });
+  legende(s, "Le résultat de TST-02 enregistré dans sa fiche (issue #85)", 0.5, 3.1, 5.0, "legende-issue");
+  s.addImage({ path: IMG("ano.png"), x: 5.8, y: 1.15, w: 3.7, h: 2.38, objectName: "preuve-anomalie", altText: "Anomalie ANO-21 dans GitHub, fermée par sa correction" });
+  legende(s, "L'anomalie ANO-21 (issue #100), fermée par sa correction", 5.8, 3.58, 3.7, "legende-anomalie");
+  const PREUVES = [["28", "issues fermées dans le jalon CR2"], ["25", "tests avec verdict et résultat"], ["3", "anomalies fermées par « Fixes #n »"]];
+  for (let i = 0; i < 3; i++) {
+    const x = 0.5 + i * 3.07;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 4.0, w: 2.87, h: 0.95, rectRadius: 0.08, fill: { color: i === 0 ? C.accent1 : C.background2 }, line: { type: "none" }, objectName: `preuve-stat${i}-carte` });
+    T(s, PREUVES[i][0], { x: x + 0.2, y: 4.0, w: 0.9, h: 0.95, fontSize: 30, bold: true, color: i === 0 ? C.background1 : C.accent1, fontFace: THEME.headFontFace, valign: "middle", objectName: `preuve-stat${i}-valeur` });
+    T(s, PREUVES[i][1], { x: x + 1.1, y: 4.0, w: 1.65, h: 0.95, fontSize: 13, color: i === 0 ? C.background1 : C.text1, valign: "middle", objectName: `preuve-stat${i}-libelle` });
+  }
+  s.addNotes("Aziz : chaque exécution laisse une trace dans l'outil de gestion des tests. Chaque fiche de test reçoit un commentaire de résultat et un libellé de verdict, puis elle est fermée. Chaque anomalie est liée au test qui l'a trouvée et fermée par le commit de correction. Le jalon CR2 est à 100 %.");
+
   // ============ 11. Résultats ============
   s = contenu("Exécution et résultats", "Résultats : 24 tests exécutés, 0 échec final");
   const KPI = [["24 / 25", "tests exécutés (TC-01 sans objet)"], ["21", "réussis du premier coup"], ["3", "réussis après correction"]];
