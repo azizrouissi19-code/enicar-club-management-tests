@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 
 const OUT = resolve("qa/report/img");
 mkdirSync(OUT, { recursive: true });
-const REPO = "https://github.com/azizrouissi19-code/enicar-club-management-qa";
+const REPO = "https://github.com/azizrouissi19-code/enicar-club-management-tests";
 const MAP = JSON.parse(readFileSync("qa/github/issues.json", "utf8"));
 const file = (p) => pathToFileURL(resolve(p)).href;
 

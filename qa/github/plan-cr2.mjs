@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { PLAN, TYPES } from "../plan-evaluation.mjs";
 
-const REPO = "azizrouissi19-code/enicar-club-management-qa";
+const REPO = "azizrouissi19-code/enicar-club-management-tests";
 const LOGIN = { "Mohamed Aziz Rouissi": "azizrouissi19-code" }; // membres collaborateurs du dépôt (assignables)
 const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" }).trim();
 const api = (...a) => gh("api", ...a);

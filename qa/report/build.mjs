@@ -5,7 +5,7 @@ import { resultats, totaux } from "../resultats.mjs";
 import { MANUELS, verdict } from "../github/iteration2.mjs";
 
 const ISSUES = JSON.parse(readFileSync(new URL("../github/issues.json", import.meta.url), "utf8"));
-const REPO = "https://github.com/azizrouissi19-code/enicar-club-management-qa";
+const REPO = "https://github.com/azizrouissi19-code/enicar-club-management-tests";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const r1 = resultats(1), r2 = resultats(2), t1 = totaux(1), t2 = totaux(2);
 const TA = JSON.parse(readFileSync(new URL("../results/acceptance/TA-results.json", import.meta.url), "utf8"));
@@ -149,7 +149,7 @@ ${pair("../results/screenshots/TS01-1-login.png", "Page de connexion", "../resul
 <tr><td>Le jeton GitHub n'avait pas le droit <code>project</code> (tableau impossible à créer)</td><td>Droit ajouté avec <code>gh auth refresh -h github.com -s project</code> ; tableau créé par l'API GraphQL (<code>qa/github/project.mjs</code>)</td></tr></table>
 
 <h2>3.4 Lancer le projet</h2>
-<p>Le projet (version v1.0.1) se trouve dans le dépôt <code>enicar-club-management-qa</code>. Trois éléments doivent tourner en même temps, chacun dans son terminal :</p>
+<p>Le projet (version v1.0.1) se trouve dans le dépôt <code>enicar-club-management-tests</code>. Trois éléments doivent tourner en même temps, chacun dans son terminal :</p>
 <table><tr><th>Étape</th><th>Commande</th><th>Résultat</th></tr>
 <tr><td>1. Base de données MySQL</td><td><code>docker start enicar-mysql</code> (ou MySQL dans le panneau XAMPP, pas les deux : même port 3306)</td><td>MySQL sur le port 3306 ; la base <code>enicar_clubs</code> est créée automatiquement</td></tr>
 <tr><td>2. Backend Spring Boot</td><td><code>cd backend</code> puis <code>.\\mvnw.cmd spring-boot:run</code></td><td>Ligne « Started BackendApplication » ; API sur http://localhost:9090/api</td></tr>

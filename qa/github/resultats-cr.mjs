@@ -2,7 +2,7 @@
 // libellé « à écrire » retiré, libellé de verdict, issue fermée. Idempotent (une issue fermée est ignorée).
 import { execFileSync } from "node:child_process";
 import { RESULTATS } from "../resultats-plan.mjs";
-const REPO = "azizrouissi19-code/enicar-club-management-qa";
+const REPO = "azizrouissi19-code/enicar-club-management-tests";
 const gh = (...a) => execFileSync("gh", a, { encoding: "utf8" }).trim();
 const labels = new Set(JSON.parse(gh("label", "list", "-R", REPO, "--limit", "200", "--json", "name")).map((l) => l.name));
 for (const [n, c, d] of [["réussi", "0e8a16", "Test exécuté avec succès"], ["réussi après correction", "fbca04", "Échec, anomalie corrigée, puis succès"], ["sans objet", "cfd3d7", "Aucun cas à exécuter"]])

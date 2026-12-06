@@ -366,7 +366,7 @@ ${img("captures-outil/c4-uimode.png", "Interface graphique de Playwright (UI Mod
 ${img("captures-outil/c5-uimode-test.png", "UI Mode : fiche du test TST-01 — source, responsable et exigences en annotations, statut « Did not run »")}
 
 <h1>6. Le plan de test dans l'outil de gestion</h1>
-<p>Le plan de test est livré sous deux formes : ce document, et sa saisie dans l'outil de gestion des tests (GitHub), où il est consultable à l'adresse <code>github.com/azizrouissi19-code/enicar-club-management-qa/milestone/4</code>. Chacun des ${PLAN.length} tests y est une issue assignée à son responsable et rangée dans le jalon de la campagne.</p>
+<p>Le plan de test est livré sous deux formes : ce document, et sa saisie dans l'outil de gestion des tests (GitHub), où il est consultable à l'adresse <code>github.com/azizrouissi19-code/enicar-club-management-tests/milestone/4</code>. Chacun des ${PLAN.length} tests y est une issue assignée à son responsable et rangée dans le jalon de la campagne.</p>
 <table><tr><th>Élément GitHub</th><th>Contenu</th></tr>
 <tr><td>Jalon</td><td>« CR2 — Plan de test » : regroupe les ${PLAN.length} tests de la campagne</td></tr>
 <tr><td>Issues</td><td>${PLAN.length} issues : ${TYPES.map((y) => `5 <code>[${y.prefixe}-xx]</code>`).join(", ")}</td></tr>
