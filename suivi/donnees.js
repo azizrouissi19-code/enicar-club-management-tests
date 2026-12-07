@@ -3,8 +3,7 @@ window.SUIVI = {
   "projet": "Plateforme de gestion des clubs de l'ENICarthage",
   "equipe": [
     "Mohamed Aziz Rouissi",
-    "Mohamed Bouchahda",
-    "Mohamed Hosni Missaoui"
+    "Mohamed Bouchahda"
   ],
   "chef": "Mohamed Aziz Rouissi",
   "encadrant": "M. Jaidi",
@@ -70,7 +69,7 @@ window.SUIVI = {
           "atteint": true
         },
         {
-          "texte": "Organisation en équipe boîte noire (Missaoui, Bouchahda) et équipe boîte blanche (Rouissi)",
+          "texte": "Organisation en équipe boîte noire (Bouchahda) et équipe boîte blanche (Rouissi)",
           "atteint": true
         }
       ],
@@ -95,7 +94,7 @@ window.SUIVI = {
       "semaine": "2026-S46",
       "tache": "Description du projet : contexte, profils (membre, président, administration) et fonctionnalités",
       "lot": "Analyse",
-      "membre": "Mohamed Hosni Missaoui",
+      "membre": "Mohamed Bouchahda",
       "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-12"
@@ -155,7 +154,7 @@ window.SUIVI = {
       "semaine": "2026-S47",
       "tache": "Conception des tests fonctionnels TF-01 à TF-05 (résultat attendu, technique, exigences)",
       "lot": "Tests",
-      "membre": "Mohamed Hosni Missaoui",
+      "membre": "Mohamed Bouchahda",
       "statut": "Terminée",
       "priorite": "Haute",
       "echeance": "2026-11-20"
@@ -165,7 +164,7 @@ window.SUIVI = {
       "semaine": "2026-S47",
       "tache": "Conception des tests liés aux changements TC-01 à TC-05 (confirmation, régression)",
       "lot": "Tests",
-      "membre": "Mohamed Hosni Missaoui",
+      "membre": "Mohamed Aziz Rouissi",
       "statut": "Terminée",
       "priorite": "Normale",
       "echeance": "2026-11-20"
@@ -245,7 +244,7 @@ window.SUIVI = {
       "semaine": "2026-S49",
       "tache": "Exécution de TF-03, TF-04 et TF-05 (Playwright)",
       "lot": "Tests",
-      "membre": "Mohamed Hosni Missaoui",
+      "membre": "Mohamed Bouchahda",
       "statut": "À faire",
       "priorite": "Normale",
       "echeance": "2026-12-04"
@@ -285,7 +284,7 @@ window.SUIVI = {
       "semaine": "2026-S50",
       "tache": "Tests liés aux changements : confirmation TC-01, TC-02 et régression TC-03 à TC-05 (Playwright)",
       "lot": "Frontend",
-      "membre": "Mohamed Hosni Missaoui",
+      "membre": "Mohamed Aziz Rouissi",
       "statut": "À faire",
       "priorite": "Normale",
       "echeance": "2026-12-10"
