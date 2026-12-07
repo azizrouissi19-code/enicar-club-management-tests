@@ -1,6 +1,6 @@
 # Prepare la demo devant le professeur : Docker, base MySQL, backend Spring Boot.
 # Usage (PowerShell, dans le dossier enicar-platform) :  .\qa\demo\preparer-demo.ps1
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"  # les commandes docker ecrivent sur stderr quand Docker n'est pas encore pret
 $racine = Resolve-Path "$PSScriptRoot\..\.."
 
 Write-Host "1/4 Docker Desktop..." -ForegroundColor Cyan
